@@ -1,0 +1,14 @@
+
+> offkai-checkin@0.1.0 dev
+> next dev
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3002
+  - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 2.4s
+ ○ Compiling / ...
+ ✓ Compiled / in 1554ms (1016 modules)
+ GET / 200 in 1831ms
+ GET / 200 in 59ms

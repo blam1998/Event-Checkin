@@ -1,0 +1,199 @@
+:root {
+  --bg-0: #f6f8fb;
+  --bg-1: #e8edf4;
+  --ink: #111111;
+  --ink-muted: #2b2b2b;
+  --accent: #ff8f2a;
+  --accent-soft: rgba(255, 143, 42, 0.28);
+  --panel: rgba(255, 255, 255, 0.93);
+  --panel-border: rgba(0, 0, 0, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #000;
+}
+
+h1,
+h2,
+h3,
+[class*="awsui_h1"],
+[class*="awsui_h2"],
+[class*="awsui_h3"] {
+  font-family: var(--font-heading), Impact, sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.page-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: clamp(14px, 4vw, 36px);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.glass-panel {
+  width: min(100%, 760px);
+  position: relative;
+  z-index: 2;
+  color: var(--ink);
+  border-radius: 18px;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  backdrop-filter: blur(11px);
+  box-shadow:
+    0 14px 48px rgba(0, 0, 0, 0.14),
+    0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+}
+
+.checkin-panel {
+  width: 100%;
+  margin-top: 0;
+  border-radius: 18px;
+  border-top: 1px solid var(--panel-border);
+}
+
+.checkin-content {
+  padding: clamp(10px, 2.5vw, 20px);
+}
+
+.checkin-panel input {
+  min-height: 46px;
+  font-size: 16px;
+}
+
+.checkin-panel button {
+  min-height: 48px;
+}
+
+.submit-row {
+  padding-top: 4px;
+}
+
+.checkin-page-shell {
+  align-items: stretch;
+}
+
+.checkin-layout {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 520px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.media-skeleton {
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 18px;
+  border: 1px dashed rgba(0, 0, 0, 0.2);
+  background-image:
+    linear-gradient(130deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.1)),
+    url("/images/checkin-header.jpg"),
+    radial-gradient(circle at 18% 18%, rgba(255, 143, 42, 0.12), transparent 45%);
+  background-position: center, center, center;
+  background-size: auto, cover, auto;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+}
+
+.ambient-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 999px;
+  filter: blur(40px);
+  opacity: 0.65;
+  z-index: 1;
+  pointer-events: none;
+  display: none;
+}
+
+.ambient-glow-a {
+  top: -140px;
+  left: -140px;
+  background: linear-gradient(45deg, var(--accent-soft), rgba(255, 172, 71, 0.12));
+  animation: drift-a 14s ease-in-out infinite;
+}
+
+.ambient-glow-b {
+  bottom: -140px;
+  right: -140px;
+  background: linear-gradient(45deg, rgba(56, 152, 255, 0.22), rgba(56, 152, 255, 0.08));
+  animation: drift-b 16s ease-in-out infinite;
+}
+
+.detail-value {
+  margin-top: 4px;
+  color: var(--ink-muted);
+  word-break: break-word;
+}
+
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(22px, 10px);
+  }
+}
+
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-18px, -12px);
+  }
+}
+
+@media (max-width: 700px) {
+  .page-shell {
+    align-items: flex-start;
+    padding: 10px;
+  }
+
+  .checkin-layout {
+    min-height: 0;
+  }
+
+  .glass-panel {
+    width: 100%;
+    border-radius: 14px;
+  }
+
+  .ambient-glow {
+    display: none;
+  }
+
+  .checkin-content {
+    padding: 2px;
+  }
+
+  .media-skeleton {
+    border-radius: 14px;
+  }
+
+  .checkin-panel {
+    border-radius: 14px;
+  }
+}
